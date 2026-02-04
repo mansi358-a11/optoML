@@ -1,4 +1,4 @@
-module tb_pipeline_reg;
+module tb;
 
     logic clk;
     logic rst_n;
@@ -11,7 +11,7 @@ module tb_pipeline_reg;
     logic out_ready;
     logic [31:0] out_data;
 
-    pipeline_reg dut (
+    solution dut (
         .clk(clk),
         .rst_n(rst_n),
         .in_valid(in_valid),
@@ -28,7 +28,7 @@ module tb_pipeline_reg;
     initial begin
         
         $dumpfile("wave.vcd");
-        $dumpvars(0, tb_pipeline_reg);
+        $dumpvars(0, tb);
 
         clk = 0;
         rst_n = 0;
@@ -53,3 +53,4 @@ module tb_pipeline_reg;
     end
 
 endmodule
+
